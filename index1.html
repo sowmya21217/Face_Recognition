@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Speech-to-Speech (S2S) Simulation</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 90%;
+            width: 700px; /* Slightly wider for content */
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .section-card {
+            background-color: #f9fafb;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        .btn-primary {
+            background-color: #4f46e5; /* Indigo */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary:hover {
+            background-color: #4338ca; /* Darker indigo */
+            transform: translateY(-1px);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+        .btn-secondary {
+            background-color: #6b7280; /* Gray */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .btn-secondary:hover {
+            background-color: #4b5563; /* Darker gray */
+            transform: translateY(-1px);
+        }
+        .btn-secondary:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+        .text-area {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background-color: #ffffff;
+            resize: vertical;
+            min-height: 80px;
+        }
+        .text-label {
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .info-box {
+            background-color: #e0f2fe; /* Light blue */
+            color: #0c4a6e; /* Dark blue text */
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            border: 1px solid #90cdf4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center text-3xl font-extrabold text-gray-900">
+            Speech-to-Speech (S2S) Simulation
+        </h1>
+        <p class="text-center text-sm text-gray-600">
+            This application simulates the key phases of a professional Speech-to-Speech (S2S) NLP project.
+            It demonstrates the pipeline from spoken input to synthesized spoken output.
+            <br>
+            **Note:** The AI models (ASR, MT, TTS) are simulated using browser capabilities for simplicity.
+        </p>
+
+        <!-- Phase 1: Simulated Audio Input (Speech Recognition Input) -->
+        <div class="section-card">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Phase 1: Spoken Input (Simulated ASR Input)</h2>
+            <div class="flex items-center space-x-4">
+                <button id="startButton" class="btn-primary">Start Speaking</button>
+                <button id="stopButton" class="btn-secondary" disabled>Stop Speaking</button>
+                <span id="recordingStatus" class="text-sm text-gray-600">Idle</span>
+            </div>
+            <div class="info-box mt-4">
+                <p>This simulates the **Audio Data Collection** and initial input for the **Automatic Speech Recognition (ASR)** model.</p>
+            </div>
+        </div>
+
+        <!-- Phase 2: Simulated ASR Output (Text from Speech) -->
+        <div class="section-card">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Phase 2: Transcribed Text (Simulated ASR Output)</h2>
+            <label for="asrOutput" class="text-label">Recognized Text (English):</label>
+            <textarea id="asrOutput" class="text-area" placeholder="Your spoken words will appear here..."></textarea>
+            <div class="info-box mt-4">
+                <p>This represents the output of the **ASR model**, converting spoken audio into text. In a real system, this text would be the input for the Machine Translation model.</p>
+            </div>
+        </div>
+
+        <!-- Phase 3: Simulated Machine Translation Output -->
+        <div class="section-card">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Phase 3: Translated Text (Simulated MT Output)</h2>
+            <label for="mtOutput" class="text-label">Translated Text (Simulated Spanish):</label>
+            <textarea id="mtOutput" class="text-area" placeholder="Translated text will appear here..."></textarea>
+            <div class="info-box mt-4">
+                <p>This simulates the **Machine Translation (MT) model**, converting source text to target text. For this demo, it's a simple placeholder translation.</p>
+            </div>
+        </div>
+
+        <!-- Phase 4: Simulated TTS Output (Speech from Text) -->
+        <div class="section-card">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Phase 4: Synthesized Speech (Simulated TTS Output)</h2>
+            <button id="speakButton" class="btn-primary" disabled>Speak Translated Text</button>
+            <div class="info-box mt-4">
+                <p>This represents the **Text-to-Speech (TTS) model**, converting the translated text back into spoken audio in the target language.</p>
+            </div>
+        </div>
+
+        <!-- Phase 5: Pipeline & Orchestration (Implicit in JS) -->
+        <div class="section-card">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Phase 5: Pipeline & Orchestration (Implicit)</h2>
+            <p class="text-sm text-gray-700">
+                The JavaScript code behind this interface acts as the **pipeline and orchestration** layer, connecting the simulated ASR, MT, and TTS steps.
+                In a professional setting, this would involve APIs, microservices, and robust error handling.
+            </p>
+        </div>
+
+        <!-- Phase 6: Deployment & Infrastructure (Implicit) -->
+        <div class="section-card">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Phase 6: Deployment & Infrastructure (Implicit)</h2>
+            <p class="text-sm text-gray-700">
+                This entire HTML file is a self-contained "deployment" on your browser.
+                Professional projects would involve **containerization (Docker)**, **orchestration (Kubernetes/Edge Orchestrators)**, and **CI/CD pipelines** for scalable and reliable deployment on cloud or edge devices.
+            </p>
+        </div>
+
+        <!-- Phase 7: Monitoring, Maintenance & Ethical Considerations (Implicit) -->
+        <div class="section-card">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Phase 7: Monitoring, Maintenance & Ethical Considerations (Implicit)</h2>
+            <p class="text-sm text-gray-700">
+                While not implemented in this simple demo, real S2S systems require continuous **monitoring** for performance and model drift,
+                regular **updates** with new data, and strict adherence to **ethical guidelines** regarding bias, privacy, and responsible AI use.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        const startButton = document.getElementById('startButton');
+        const stopButton = document.getElementById('stopButton');
+        const speakButton = document.getElementById('speakButton');
+        const asrOutput = document.getElementById('asrOutput');
+        const mtOutput = document.getElementById('mtOutput');
+        const recordingStatus = document.getElementById('recordingStatus');
+
+        let mediaRecorder;
+        let audioChunks = [];
+        let recognition; // For Web Speech API SpeechRecognition
+
+        // --- Phase 1: Simulated Audio Input (ASR Input) ---
+        startButton.addEventListener('click', async () => {
+            try {
+                // Request microphone access
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = event => {
+                    audioChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    // In a real project, this audioBlob would be sent to an ASR API/model.
+                    // Here, we simulate ASR by starting speech recognition.
+                    
+                    // Stop stream tracks to release microphone
+                    stream.getTracks().forEach(track => track.stop());
+                    
+                    // Simulate ASR processing
+                    simulateASR(audioBlob);
+                };
+
+                mediaRecorder.start();
+                recordingStatus.textContent = 'Recording...';
+                startButton.disabled = true;
+                stopButton.disabled = false;
+                speakButton.disabled = true; // Disable TTS during recording
+                asrOutput.value = ''; // Clear previous outputs
+                mtOutput.value = '';
+            } catch (err) {
+                console.error('Error accessing microphone:', err);
+                recordingStatus.textContent = 'Error: Microphone access denied or not available.';
+                startButton.disabled = false;
+                stopButton.disabled = true;
+            }
+        });
+
+        stopButton.addEventListener('click', () => {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                recordingStatus.textContent = 'Processing...';
+                stopButton.disabled = true;
+            }
+            if (recognition) {
+                recognition.stop(); // Stop Web Speech API recognition
+            }
+        });
+
+        // --- Phase 2: Simulated ASR Output ---
+        function simulateASR(audioBlob) {
+            // This section uses Web Speech API for basic ASR simulation in English.
+            // For a real S2S system, this would be a sophisticated ASR model.
+            window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.interimResults = false; // Get final results
+            recognition.lang = 'en-US'; // Set language for ASR
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                asrOutput.value = transcript;
+                recordingStatus.textContent = 'Speech recognized.';
+                
+                // Proceed to simulated MT
+                simulateMT(transcript);
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                asrOutput.value = `Error recognizing speech: ${event.error}`;
+                recordingStatus.textContent = 'Error in ASR.';
+                startButton.disabled = false;
+                speakButton.disabled = false;
+            };
+
+            recognition.onend = () => {
+                // If recognition ended without result (e.g., no speech detected)
+                if (!asrOutput.value) {
+                    asrOutput.value = "No speech detected or recognized.";
+                    recordingStatus.textContent = 'No speech detected.';
+                    startButton.disabled = false;
+                    speakButton.disabled = false;
+                }
+            };
+            
+            // To start recognition from an audio blob, you'd typically send it to a server.
+            // Since Web Speech API directly uses microphone, we simulate it by just starting it.
+            // In a real app, the audioBlob would be sent to a backend ASR service.
+            recognition.start();
+        }
+
+        // --- Phase 3: Simulated Machine Translation Output ---
+        function simulateMT(text) {
+            // This is a very simple, placeholder "translation" logic.
+            // A real MT model would be a neural network.
+            let translatedText = "No translation available.";
+            if (text.toLowerCase().includes("hello")) {
+                translatedText = "Hola, ¿cómo estás?"; // Spanish for "Hello, how are you?"
+            } else if (text.toLowerCase().includes("how are you")) {
+                translatedText = "Estoy bien, gracias."; // Spanish for "I'm fine, thank you."
+            } else if (text.toLowerCase().includes("goodbye")) {
+                translatedText = "Adiós."; // Spanish for "Goodbye."
+            } else if (text.toLowerCase().includes("thank you")) {
+                translatedText = "Gracias."; // Spanish for "Thank you."
+            } else if (text.toLowerCase().includes("what is your name")) {
+                translatedText = "Mi nombre es Asistente S2S."; // Spanish for "My name is S2S Assistant."
+            } else if (text.length > 0) {
+                translatedText = `(Simulated translation of: "${text}")`;
+            }
+            mtOutput.value = translatedText;
+            speakButton.disabled = false; // Enable speak button after translation
+            startButton.disabled = false; // Re-enable start button
+        }
+
+        // --- Phase 4: Simulated TTS Output ---
+        speakButton.addEventListener('click', () => {
+            const textToSpeak = mtOutput.value;
+            if (textToSpeak) {
+                const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = 'es-ES'; // Set language for Spanish TTS
+                utterance.pitch = 1;
+                utterance.rate = 1;
+
+                // Find a Spanish voice if available
+                const voices = window.speechSynthesis.getVoices();
+                const spanishVoice = voices.find(voice => voice.lang === 'es-ES' || voice.lang.startsWith('es-'));
+                if (spanishVoice) {
+                    utterance.voice = spanishVoice;
+                } else {
+                    console.warn("Spanish voice not found, using default voice.");
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("No translated text to speak."); // Use custom modal in production
+            }
+        });
+
+        // Ensure voices are loaded for TTS to work correctly
+        window.speechSynthesis.onvoiceschanged = () => {
+            // Voices are loaded. No specific action needed here for this simple demo,
+            // but in a real app, you might update a voice selection dropdown.
+            console.log("Speech synthesis voices loaded.");
+        };
+
+        // Initial state
+        startButton.disabled = false;
+        stopButton.disabled = true;
+        speakButton.disabled = true;
+    </script>
+</body>
+</html>
